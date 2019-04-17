@@ -38,9 +38,15 @@ temp_auth = {
 ```
 
 ## Endpoints
-### `lock_owners/api/temp_auth`
+### `lock_owners/api/temp_auth/`
 + `GET` request - Gets an array of all temp auth's for all locks.
 + `POST` request - Creates a new temp_auth. Use the format specified above.
+
+### `lock_owners/api/temp_auth/<id>/`
++ Note: <id> should be an integer ID of an existing TempAuth instance.
++ `GET` request - Gets the temp auth instance with `id` matching the one in the URL.
++ `PATCH` request - Modifies the temp auth instance with `id` matching the one in the URL. Pass in the fields to be modified as a JSON payload.
++ `DELETE` request - Deletes the temp auth instance with `id` matching the one in the URL.
 
 ### `lock_owners/api/temp_auth/verify`
 + Note: pass in an auth_code with the request as data.
