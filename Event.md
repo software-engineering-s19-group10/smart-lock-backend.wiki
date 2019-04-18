@@ -35,3 +35,54 @@ event = {
 + Note: d is an integer representing the id of the **Lock**.
 + Any requests to this endpoint will fail if the integer passed in does not match an id
 + `GET` request - gets an array of events that occurred around the lock passed in (so, `lock == d`).
++ Response format:
+```javascript
+{
+    "status": 200,             // 200 on success, 404 on error
+    "message": "Success",      // Some message describing the result of the operation.
+    "data": [                  // This won't be there on failure, check status first!
+        {
+            "id": 2,
+            "event_type": "Stranger",
+            "lock": 1,
+            "timestamp": "23:04:33.425043",
+            "duration": 15
+        },
+        {
+            "id": 1,
+            "event_type": "Movement",
+            "lock": 1,
+            "timestamp": "22:43:54.832514",
+            "duration": 30
+        }
+    ]
+}
+```
+
+
+### `/lock_owners/api/events/user/?owner=<id>`
++ Note: pass in the userID (you can get this from `sessionStorage.getItem("userId")` after the user logs in) into the URL.
++ `GET` request - gets all events that were logged for any locks that the owner owns.
++ Response format:
+```javascript
+{
+    "status": 200,             // 200 on success, 404 on error
+    "message": "Success",      // Some message describing the result of the operation.
+    "data": [                  // This won't be there on failure, check status first!
+        {
+            "id": 2,
+            "event_type": "Stranger",
+            "lock": 1,
+            "timestamp": "23:04:33.425043",
+            "duration": 15
+        },
+        {
+            "id": 1,
+            "event_type": "Movement",
+            "lock": 1,
+            "timestamp": "22:43:54.832514",
+            "duration": 30
+        }
+    ]
+}
+```
