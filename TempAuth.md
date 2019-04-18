@@ -72,3 +72,23 @@ temp_auth = {
         message: "Error message"     // ONLY appears on failure, check status first!
     }
     ```
+
+### `lock_owners/api/temp_auth/lock/?lock=<id>`
++ Note: pass in the ID of the lock into the URL.
++ `GET` request - gets all TempAuth codes that correspond with the lock ID passed into the URL.
++ Response format:
+    ```javascript
+    {
+         status: 200,                  // 200 on success, 404 on failure
+         message: "Success",           // Message describing the result of the operation
+         data: [                       // This won't be there on an error. Check status first
+             {
+                 "id": 1,
+                 "visitor": "Visitor Name",
+                 "lock": 1,
+                 "time_created": "2019-04-04 14:27:58+00:00",
+                 "auth_code": "dffbf040-4162-488c-b520-559f98fce702"
+             }
+         ]
+    }
+    ```
