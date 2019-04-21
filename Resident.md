@@ -52,7 +52,7 @@ A person with access to a home through facial recognition.
 }
 ```
 
-### `lock_owners/api/residents/owner/?l=owner=<id>`
+### `lock_owners/api/residents/owner/?owner=<id>`
 + Note: pass in an owner ID into the URL.
 + `GET` request - gets an array of residents associated with the locks that a particular Owner owns.
 + Response format:
