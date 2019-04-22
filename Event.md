@@ -3,7 +3,10 @@
 
 ## Fields:
 + id (int) - implicit auto-generated ID for each event.
-+ event_type (string) - string description of the event.
++ event_type (string) - string description of the event. Possible types are shown below:
+    + `Movement` - there was movement around the lock
+    + `Stranger` - unrecognized person tried to unlock the lock.
+    + `Unlocked by <name>` - recognized **Resident** tried to unlock the lock.
 + timestamp (datetime) - date and time for when the event happened (defaults to the current date and time).
 + duration (int) - number of seconds that the event occurred for, after _timestamp_.
 + lock (int) - integer ID of the lock that the event happened around.
